@@ -1,0 +1,24 @@
+
+    module.exports = function (app) {
+        const modelName = "service_records";
+        const mongooseClient = app.get("mongooseClient");
+        const { Schema } = mongooseClient;
+        const schema = new Schema(
+          {
+            invoiceId: { type: Number, comment: "Invoice ID, p_number, false, true, true, true, true, true, true, , , , ," },
+serviceId: { type: Number, comment: "Service ID, p_number, false, true, true, true, true, true, true, , , , ," },
+vehicleId: { type: Number, comment: "Vehicle ID, p_number, false, true, true, true, true, true, true, , , , ," },
+technicianId: { type: Number, comment: "Technician ID, p_number, false, true, true, true, true, true, true, , , , ," },
+serviceDate: { type: Number, comment: "Service Date, p_number, false, true, true, true, true, true, true, , , , ," },
+
+            createdBy: { type: Schema.Types.ObjectId, ref: "users", required: true },
+            updatedBy: { type: Schema.Types.ObjectId, ref: "users", required: true },
+          }, { timestamps: true });
+      
+       
+        if (mongooseClient.modelNames().includes(modelName)) {
+          mongooseClient.deleteModel(modelName);
+        }
+        return mongooseClient.model(modelName, schema);
+        
+      };
